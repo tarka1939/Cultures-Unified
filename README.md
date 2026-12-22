@@ -10,10 +10,36 @@ One English install of the Cultures Saga engine (the German *Cultures – Die Sa
 - at native resolution: the world drawn 1:1, the GUI scaled up, text redrawn with a TrueType font, and a larger
   minimap drawn at display resolution.
 
+## What it solves
+
+The Cultures games are separate installs made for the small screens of their time, and the Saga release used here is
+in German. Playing them all means switching between installs, and part of the story isn't in English. Cultures Unified puts every campaign and scenario into one game, in English, that
+fills a modern screen.
+
+## Install (for players)
+
+You need Windows and your own copies of the games listed under [What you need](#what-you-need). You don't need Python
+or Visual Studio.
+
+1. Download `CulturesUnifiedSetup.exe` from the newest entry on the
+   [releases page](https://github.com/tarka1939/Cultures-Unified/releases). They are test builds, so expect some rough
+   edges.
+2. Run it. The exe isn't signed, so Windows may show a warning first.
+3. Check the three game folders it finds, choose an install folder and finish the wizard. Your original games are only
+   read, never changed.
+
+To update, run a newer setup and pick the same install folder. Saved games are kept.
+
+The rest of this page is for building it yourself.
+
+## About this repo
+
 This repo holds no game files. It has tools, translations, the `cx.dll` loader source and a build script. The build
 script puts the playable game together from your own copies of the games, which it only reads.
 
 ## What you need
+
+Players need only the first row. ffmpeg is optional for them too.
 
 | | |
 |---|---|
@@ -35,6 +61,8 @@ D:\GOG Games\Northland and 8th Wonder of the World\8th Wonder of the World
 ## Build
 
 ```bash
+git clone https://github.com/tarka1939/Cultures-Unified.git
+cd Cultures-Unified
 python build.py
 ```
 
